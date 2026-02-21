@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  customers:
+    build: ./src/customers
+    container_name: customers
+    ports:
+      - "5001:80"
+  catalog:
+    build: ./src/catalog
+    container_name: catalog
+    ports:
+      - "5002:80"
+  orders:
+    build: ./src/orders
+    container_name: orders
+    ports:
+      - "5003:80"
+  gateway:
+    build: ./src/gateway
+    container_name: gateway
+    ports:
+      - "5000:80"
+# Dapr note: to run with Dapr sidecars use 'dapr run -app-id customers -- dotnet run --project src/customers' etc.
